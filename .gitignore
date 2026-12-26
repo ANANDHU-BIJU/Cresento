@@ -1,0 +1,32 @@
+# Local settings and credentials
+.env
+.env.*
+!.env.example
+secrets.h
+secrets.json
+*.pem
+*.key
+*.nmconnection
+
+# KiCad local state and backups
+*.kicad_prl
+*.kicad_sch-bak
+*.kicad_pcb-bak
+*-backups/
+_autosave-*
+~*.lck
+fp-info-cache
+
+# Python, PlatformIO and ROS 2 build output
+__pycache__/
+*.py[cod]
+.venv/
+.pio/
+build/
+install/
+log/
+
+# Editor and operating system files
+.DS_Store
+Thumbs.db
+*.swp
