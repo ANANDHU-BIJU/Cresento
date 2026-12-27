@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-28
+
+- We fixed the outline of the power distribution board (PCB01). We’ll keep its dimensions unchanged while checking the fit of the remaining boards. Panel spacing and fabrication approval are still pending.
+
+## 2026-12-27
+
+- We chose a 100 × 100 mm panel as the target for the layout review to reduce fabrication costs.
+
 ## 2026-12-26
 
 - Created the public Cresento repository and organized the project directories.
