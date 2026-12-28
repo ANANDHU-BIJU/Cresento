@@ -3,6 +3,8 @@
 ## 2026-12-28
 
 - We fixed the outline of the power distribution board (PCB01). We’ll keep its dimensions unchanged while checking the fit of the remaining boards. Panel spacing and fabrication approval are still pending.
+- We measured the TB6612FNG motor driver module and kept the existing footprint for now. We still need to check the distance between the two pin rows before fabrication.
+- We added teardrops where the USB-C power traces narrow near the connector pads on PCB02.
 
 ## 2026-12-27
 
