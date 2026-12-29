@@ -2,7 +2,7 @@
 
 ## 2026-12-29
 
-- Published the three [KiCad projects](Hardware/) and a combined layout for comparing the boards. The individual projects are the source for edits.
+- Published the three [KiCad projects](Hardware/) for power distribution, Raspberry Pi sensors and ESP32 motor control.
 
 ## 2026-12-28
 

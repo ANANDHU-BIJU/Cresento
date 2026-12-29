@@ -36,4 +36,4 @@ Cresento brings together a Raspberry Pi, an ESP32, custom circuit boards and a m
 | What runs on the Raspberry Pi and laptop | [Software](Software/) |
 | How we evaluate the prototype | [Testing](Testing/) and [design notes](Documentation/) |
 
-**Current status** — The [three KiCad projects and combined layout](Hardware/) are available for review. Mechanical files and software are still in development.
+**Current status** — The [three KiCad projects](Hardware/) are available for review. Mechanical files and software are still in development.
