@@ -1,8 +1,13 @@
 # Changelog
 
+## 2026-12-30
+
+- Added [test programs and setup guides](README.md#bench-tests) for the motor, encoder, camera, microphone and speaker. We wrote these examples after the original bench sessions and checked them with simulated inputs. We still need to run them on the robot.
+
 ## 2026-12-29
 
 - Published the three [KiCad projects](Hardware/) for power distribution, Raspberry Pi sensors and ESP32 motor control.
+- Added a [front view of the prototype design](Documentation/assets/cresento-prototype.webp) to the README.
 
 ## 2026-12-28
 
