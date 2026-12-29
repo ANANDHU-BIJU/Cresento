@@ -10,6 +10,14 @@
 
 **What’s around the next corner?** We’re building Cresento so you can send a small robot down a narrow passage and see what it sees from your laptop. You can hear what’s happening beyond the camera’s view and talk to someone out of sight.
 
+<p align="center">
+  <a href="Documentation/assets/cresento-prototype.webp">
+    <img src="Documentation/assets/cresento-prototype.webp" width="100%" alt="Front view of the Cresento prototype with two large treaded wheels, a central camera assembly and a top-mounted LiDAR housing">
+  </a>
+  <br>
+  <em>Cresento prototype design · Front view</em>
+</p>
+
 Cresento sets up its own Wi-Fi network, so live video and two-way audio work without internet access. Our goal is to let you steer from the same screen and mark sounds or heat signatures on a map as you explore.
 
 ## The three boards
