@@ -1,39 +1,37 @@
-<h1 align="center">Cresento</h1>
-
-<p align="center"><strong>A compact robot for inspecting hard-to-reach spaces from a laptop.</strong></p>
+<h1 align="center">
+  <img src="Documentation/assets/cresento-pcb03.png" width="100%" alt="Cresento — Remote inspection robot prototype. Detail from the PCB03 motor control board.">
+</h1>
 
 <p align="center">
-  <a href="#from-the-operators-seat">From the operator’s seat</a> ·
-  <a href="#inside-the-project">Inside the project</a> ·
-  <a href="CHANGELOG.md">Changelog</a>
+  <a href="#the-three-boards"><strong>Boards</strong></a> &nbsp; · &nbsp;
+  <a href="#bench-tests"><strong>Bench tests</strong></a> &nbsp; · &nbsp;
+  <a href="CHANGELOG.md"><strong>Changelog</strong></a>
 </p>
 
-We’re building Cresento for the moments when you need to see what’s around a corner or at the far end of a narrow passage before going in yourself.
+**What’s around the next corner?** We’re building Cresento so you can send a small robot down a narrow passage and see what it sees from your laptop. You can hear what’s happening beyond the camera’s view and talk to someone out of sight.
 
-The camera gives you a view from the robot. The microphone lets you hear what’s happening nearby, and the speaker lets you talk back. If someone is just out of frame, you can ask them a question and listen for a reply.
+Cresento sets up its own Wi-Fi network, so live video and two-way audio work without internet access. Our goal is to let you steer from the same screen and mark sounds or heat signatures on a map as you explore.
 
-## From the operator’s seat
+## The three boards
 
-The laptop is the ground station. You steer from there while watching the live feed. The connection stays local, so you can use Cresento in a building without internet access.
+The banner shows a close-up of PCB03, our ESP32 motor control board.
 
-```mermaid
-flowchart LR
-    A["Operator’s laptop"] -->|"Steering commands and voice"| B["Cresento"]
-    B -->|"Live video and sound"| A
-```
-
-Both directions share the same Wi-Fi link. For the person driving, the important question is how quickly a turn of the wheels shows up on screen.
-
-## Inside the project
-
-Cresento brings together a Raspberry Pi, an ESP32, custom circuit boards and a mechanical assembly. We’ve organized the repository around the parts you might want to work on.
-
-| If you’re interested in… | Start here |
+| KiCad project | Files |
 | --- | --- |
-| How the electronics fit together | [KiCad schematics and PCB layouts](Hardware/) |
-| How the robot is built | [CAD models and assemblies](Mechanical/) |
-| What runs on the ESP32 | [Firmware](Firmware/) |
-| What runs on the Raspberry Pi and laptop | [Software](Software/) |
-| How we evaluate the prototype | [Testing](Testing/) and [design notes](Documentation/) |
+| [**PCB01 · Power**](Hardware/PCB01_Power_Distribution/)<br>Battery input, fuses and power distribution for the motors and electronics. | [Schematic](Hardware/PCB01_Power_Distribution/PCB01_Power_Distribution.kicad_sch)<br>[Layout](Hardware/PCB01_Power_Distribution/PCB01_Power_Distribution.kicad_pcb) |
+| [**PCB02 · Sensing**](Hardware/PCB02_Raspberry_Pi_Sensors/)<br>Raspberry Pi connections for audio, thermal sensing and LiDAR. | [Schematic](Hardware/PCB02_Raspberry_Pi_Sensors/PCB02_Raspberry_Pi_Sensors.kicad_sch)<br>[Layout](Hardware/PCB02_Raspberry_Pi_Sensors/PCB02_Raspberry_Pi_Sensors.kicad_pcb) |
+| [**PCB03 · Motion**](Hardware/PCB03_ESP32_Motor_Control/)<br>ESP32 connections for the motor driver, wheel encoders and motion sensor. | [Schematic](Hardware/PCB03_ESP32_Motor_Control/PCB03_ESP32_Motor_Control.kicad_sch)<br>[Layout](Hardware/PCB03_ESP32_Motor_Control/PCB03_ESP32_Motor_Control.kicad_pcb) |
 
-**Current status** — The [three KiCad projects](Hardware/) are available for review. Mechanical files and software are still in development.
+Download the repository and open the selected board’s `.kicad_pro` file in KiCad 10. Check the [hardware review notes](Hardware/#review-before-fabrication) before ordering PCBs.
+
+## Bench tests
+
+- **Camera** — At the same 60 fps setting, 480p felt more responsive than 720p. We still need to measure the frame rate the laptop actually receives.
+- **Audio** — We could talk and listen in both directions. Running audio and video together over the robot’s hotspot introduced noticeable lag.
+- **Drive** — We tested the motors under the robot’s full weight and confirmed that the encoders registered wheel movement.
+
+> **Next test** — With video and audio running together, measure the time between a steering command and the first visible turn on the laptop.
+
+## In development
+
+The three board designs are available now. We’ll add the [mechanical files](Mechanical/), [ESP32 firmware](Firmware/), [Pi and laptop software](Software/), [test results](Testing/) and [design notes](Documentation/) as the prototype progresses.
