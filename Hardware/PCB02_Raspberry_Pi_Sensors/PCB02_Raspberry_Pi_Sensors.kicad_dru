@@ -1,0 +1,9 @@
+(version 1)
+
+(rule "JLCPCB PTH Annular Ring"
+    (condition "A.Type == 'Pad' && A.Pad_Type == 'Through-hole'")
+    (constraint annular_width (min 0.25mm)))
+
+(rule "JLCPCB PTH to Track"
+    (condition "A.Type == 'Pad' && A.Pad_Type == 'Through-hole' && B.Type == 'Track'")
+    (constraint clearance (min 0.28mm)))
