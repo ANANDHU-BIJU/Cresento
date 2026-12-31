@@ -1,30 +1,19 @@
-# Motor direction test
+# TB6612FNG motor test
 
-[Open Motor.ino](Motor.ino) · ESP32 · TB6612FNG · GM25-370CA
+> **Early breadboard wiring only. Do not flash these GPIO assignments to PCB03.**
 
-Send a single command to pulse motor A for 400 ms. Motor B stays disabled. This sketch checks wheel direction and the stop command with the wheels off the ground.
+Open [MotorTest.ino](MotorTest/MotorTest.ino) separately in Arduino IDE with Arduino-ESP32 3.x and the bundled Arduino.h. Set Serial Monitor to 115200 baud. Send one lowercase command at a time. This reconstructed sketch has been simulated and still needs an ESP32 build and hardware retest.
 
-## Setup
+## Setup and checks
 
-Use Arduino IDE with the **Arduino-ESP32 3.x** board package. The sketch uses the bundled Arduino GPIO, Serial and LEDC PWM APIs. No external motor library is required.
+With power disconnected, verify channel A, isolate motor B and raise both wheels. Keep a physical power disconnect accessible.
 
-| PCB03 signal | ESP32 GPIO |
-| --- | --- |
-| STBY | 4 |
-| PWMA, AIN1, AIN2 | 25, 15, 33 |
-| PWMB, BIN1, BIN2 | 13, 14, 2 |
+| PWMA | AIN1 | AIN2 | STBY |
+| --- | --- | --- | --- |
+| GPIO14 | GPIO33 | GPIO25 | GPIO23 |
 
-Check the wires against this table before applying power. Early bench wiring differed. Secure the chassis with both wheels clear, use a hardware pull-down on STBY and keep a physical power disconnect within reach. Use a current-limited motor supply with a common ground.
+The old label BIN1 on GPIO25 refers to AIN2 here. The sketch uses Arduino GPIO and `analogWrite`. Initial PWM is 128/255.
 
-## Run
+Send `f` for forward or `b` for reverse for up to three seconds. Send `s` to stop early. Wait for the wheel to stop before reversing. While stopped, use `+` or `-` for 25-count steps bounded by 0 and 255. Zero prevents starting.
 
-1. With motor power disconnected, open `Motor.ino`, select the ESP32 board and port, and upload.
-2. Open Serial Monitor at **115200 baud** with **No line ending**. Wait for the ready message before enabling the motor supply.
-3. Send `f` once. Check which way the wheel moves and wait for it to stop.
-4. Send `r` once. Check for opposite rotation. Send `s` during a pulse to disable the driver early.
-
-The sketch uses 15 kHz PWM and a duty setting of 100 out of 255. If the wheel stalls, disconnect power and check the driver, supply and mechanical load before retrying.
-
-## Earlier bench observations
-
-Motor 1 ran in both directions, and the robot drove under its own weight. The team did not record loaded RPM, peak current or endurance. This later diagnostic has only been checked with simulated inputs. It does not reproduce the full-load trial.
+Earlier tests demonstrated both directions and driving under the robot's weight. This isolated check does not measure loaded speed or current.
