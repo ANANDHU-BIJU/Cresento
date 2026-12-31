@@ -1,0 +1,5 @@
+__pycache__/
+.venv/
+D500_*.csv
+D500_*_grid.png
+D500_*_replay.png

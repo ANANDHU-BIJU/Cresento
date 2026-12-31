@@ -48,12 +48,15 @@ The Pi scripts wrap commands recovered from the December tests. Stop the combine
 | [Motor](Testing/Motor/README.md) | [MotorTest.ino](Testing/Motor/MotorTest/MotorTest.ino) | `f` forward or `b` reverse for 3 seconds, `s` stop, `+` or `-` adjust PWM while stopped. |
 | [Encoder](Testing/Encoder/README.md) | [EncoderTest.ino](Testing/Encoder/EncoderTest/EncoderTest.ino) | Turn by hand with motor power disconnected. Send `r` while still to reset. |
 | [Combined reference](Testing/MotorEncoder10s/README.md) | [MotorEncoder10s.ino](Testing/MotorEncoder10s/MotorEncoder10s.ino) | `f` forward for up to 10 seconds at PWM 234/255, `s` stop, `r` reset when stopped. |
+| [D500 LiDAR · Windows laptop](Testing/LiDAR/Windows/README.md) | [d500_test.py](Testing/LiDAR/Windows/d500_test.py) | From `Testing/LiDAR/Windows`, run `python d500_test.py COM5` in PowerShell. Use the USB adapter’s actual COM port. |
 
 ### Observations from the original bench sessions
 
 - **Camera** — At the same 60 fps setting, 480p felt more responsive than 720p. We still need to measure the frame rate the laptop actually receives.
 - **Audio** — We could talk and listen in both directions. Running audio and video together over the robot’s hotspot introduced noticeable lag.
 - **Drive** — We tested the motors under the robot’s full weight and confirmed that the encoders registered wheel movement.
+
+- **D500 LiDAR on a Windows laptop** — We captured five stationary scans over USB to build a 5 cm occupancy grid and replayed 446 scans from a separate change test. [See the results and limitations](Testing/LiDAR/Windows/README.md#bench-results).
 
 > **Next test** — With video and audio running together, measure the time between a steering command and the first visible turn on the laptop.
 

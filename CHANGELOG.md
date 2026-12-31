@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-31
+
+- Added [D500 LiDAR tests on a Windows laptop](Testing/LiDAR/Windows/README.md) with PowerShell instructions, live USB scanning, stationary change detection and offline mapping. The scan matching test uses simulated movement.
+
 ## 2026-12-30
 
 - Added [test programs and setup guides](README.md#bench-tests) for the motor, encoder, camera, microphone and speaker. We wrote these examples after the original bench sessions and checked them with simulated inputs. We still need to run them on the robot.
