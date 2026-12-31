@@ -1,35 +1,15 @@
-# Speaker playback test
+# MAX98357A playback test
 
-[Open playback.py](playback.py) · Raspberry Pi · MAX98357A I²S amplifier
-
-Check that the intended speaker produces two short tones without using the laptop, microphone or network.
-
-## Requirements
-
-- Raspberry Pi with the I²S playback device configured, MAX98357A amplifier and a compatible speaker. The project specifies a 4 Ω, 3 W speaker.
-- Python 3.8+ with built-in `math`, `struct`, `subprocess` and `sys` modules
-- `aplay` from `alsa-utils`. No pip packages are needed.
+[speaker_test.sh](speaker_test.sh) wraps the earlier Pi command. The wrapper still needs hardware verification.
 
 ## Run
 
-Start at low amplifier gain and stop the audio server. From the repository root on the Pi, list the playback devices.
+From the repository root use `bash Testing/Speaker/speaker_test.sh`. From the extracted Cresento directory use `bash Pi/speaker_test.sh`.
 
-```bash
-aplay -l
-```
+## Setup and checks
 
-Identify the I²S amplifier output. Replace `1,0` with its card and device numbers.
+Requires Bash, FFmpeg and ALSA `aplay` from `alsa-utils`. Stop the combined launcher and confirm `sndrpigooglevoi`, device 0 in `aplay -l`. The earlier I²S setup used `dtoverlay=googlevoicehat-soundcard` and `dtparam=i2s=on`.
 
-```bash
-python3 Testing/Speaker/playback.py plughw:1,0
-```
+Keep the speaker away from your ears. Start at low gain. Listen for a single **800 Hz tone lasting three seconds**. Confirm it comes from the speaker because earlier checks also used headphones.
 
-Listen for a 440 Hz tone followed by a higher 660 Hz tone. Each lasts 250 ms with a short fade at either end. The script sends identical samples to both channels as 48 kHz signed 16-bit audio.
-
-## Interpret the result
-
-Confirm that both tones come from the robot speaker. If the headphones play instead, check the selected ALSA device. If the output is silent, verify amplifier power, enable state and I²S connections before increasing gain.
-
-## Earlier bench observations
-
-Laptop-to-robot speech worked, with concerns about volume. Earlier checks also used the headphone output, so the final PCB02 amplifier path still needs confirmation. The original push-to-talk client used Python, Tkinter and sounddevice. This later diagnostic has been checked for PCM duration, amplitude and channel agreement only. It does not test speech quality or network delay.
+Append `high` only after checking the default level. Append `recording` to play the microphone test's `~/test.wav` instead. Tone generation works without a microphone.
