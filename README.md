@@ -36,17 +36,18 @@ Download the repository and open the selected board’s `.kicad_pro` file in KiC
 
 ### Test code
 
-These examples were written after the bench sessions. They have been checked with simulated inputs and still need hardware verification. The original test programs are not included.
+> **Breadboard wiring only. Do not flash these sketches to PCB03.** Check the guide for each test before connecting power. Secure the chassis, raise the wheels and isolate motor B for powered checks.
+
+The Pi scripts wrap commands recovered from the December tests. Stop the combined launcher and run one script at a time from the repository root. The ESP32 sketches were reconstructed from earlier code excerpts. Upload one at a time in Arduino IDE with Arduino-ESP32 and use Serial Monitor at 115200 baud. These copies still need hardware verification.
 
 | Setup guide | Source code | How to run |
 | --- | --- | --- |
-| [Motor](Testing/Motor/README.md) | [Motor.ino](Testing/Motor/Motor.ino) | Open in Arduino IDE with Arduino-ESP32 3.x. Raise both wheels before sending `f`, `r` or `s` at 115200 baud. |
-| [Encoder](Testing/Encoder/README.md) | [Encoder.ino](Testing/Encoder/Encoder.ino) | Flash separately with Arduino-ESP32 3.x. Disconnect motor power and turn the wheel by hand. Read counts at 115200 baud. |
-| [Camera](Testing/Camera/README.md) | [stream.sh](Testing/Camera/stream.sh) | Run `bash Testing/Camera/stream.sh 480p60` on the Pi with rpicam-apps. Open the stream in VLC on the laptop. |
-| [Microphone](Testing/Microphone/README.md) | [capture.py](Testing/Microphone/capture.py) | Run `python3 Testing/Microphone/capture.py hw:1,0` to compare both input channels. |
-| [Speaker](Testing/Speaker/README.md) | [playback.py](Testing/Speaker/playback.py) | Start at low gain and run `python3 Testing/Speaker/playback.py plughw:1,0` to play two tones. |
-
-Check the GPIO assignments against your wiring before flashing. Both sketches use PCB03 pins, which differ from the early bench setup. The Pi commands assume the repository root. Both audio scripts use Python 3.8+ and `alsa-utils`. Replace `1,0` with the card and device from `arecord -l` for capture or `aplay -l` for playback.
+| [Camera](Testing/Camera/README.md) | [camera_test.sh](Testing/Camera/camera_test.sh) | `bash Testing/Camera/camera_test.sh` — Request 854 × 480 at 60 fps. Open `tcp/h264://10.42.0.1:8888` in VLC on Cresento-AP. |
+| [Microphone](Testing/Microphone/README.md) | [mic_test.sh](Testing/Microphone/mic_test.sh) | `bash Testing/Microphone/mic_test.sh` — Record 15 seconds to `~/test.wav`. Move any previous recording first. |
+| [Speaker](Testing/Speaker/README.md) | [speaker_test.sh](Testing/Speaker/speaker_test.sh) | `bash Testing/Speaker/speaker_test.sh` — Play an 800 Hz tone for 3 seconds. Append `recording` for the microphone take. |
+| [Motor](Testing/Motor/README.md) | [MotorTest.ino](Testing/Motor/MotorTest/MotorTest.ino) | `f` forward or `b` reverse for 3 seconds, `s` stop, `+` or `-` adjust PWM while stopped. |
+| [Encoder](Testing/Encoder/README.md) | [EncoderTest.ino](Testing/Encoder/EncoderTest/EncoderTest.ino) | Turn by hand with motor power disconnected. Send `r` while still to reset. |
+| [Combined reference](Testing/MotorEncoder10s/README.md) | [MotorEncoder10s.ino](Testing/MotorEncoder10s/MotorEncoder10s.ino) | `f` forward for up to 10 seconds at PWM 234/255, `s` stop, `r` reset when stopped. |
 
 ### Observations from the original bench sessions
 
