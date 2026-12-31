@@ -1,29 +1,13 @@
-# Encoder count test
+# Quadrature encoder test
 
-[Open Encoder.ino](Encoder.ino) · ESP32 · Quadrature encoder
+> **Early breadboard wiring only. Do not flash these GPIO assignments to PCB03.**
 
-Turn one wheel by hand and watch the signed count and invalid transition count. The sketch reads both edges of both channels.
+Open [EncoderTest.ino](EncoderTest/EncoderTest.ino) separately in Arduino IDE with Arduino-ESP32 3.x and the bundled Arduino.h. Set Serial Monitor to 115200 baud. Send one lowercase command at a time. This reconstructed sketch has been simulated and still needs an ESP32 build and hardware retest.
 
-## Setup
+## Setup and checks
 
-Use Arduino IDE with **Arduino-ESP32 3.x**. The sketch uses Arduino GPIO interrupts, Serial and bundled FreeRTOS critical sections. No external encoder library is required.
+Disconnect motor power. Keep the encoder powered with 3.3 V signals and a common ground. Connect A to GPIO36 and B to GPIO39. The sketch uses Arduino CHANGE interrupts and bundled FreeRTOS critical sections. It does not control motor pins.
 
-| PCB03 input | Channel A | Channel B |
-| --- | --- | --- |
-| Encoder A, selected in the sketch | GPIO34 | GPIO35 |
-| Encoder B, alternate pair | GPIO36 | GPIO39 |
+Send `r` while stationary. Mark the wheel, rotate one full turn by hand and read the absolute change in Count. Reverse to check that the sign changes. Repeat for consistency.
 
-Disconnect motor power and keep the encoder and ESP32 powered with a common ground. Verify 3.3 V logic levels. These GPIOs have no internal pull-ups. Fit external 3.3 V pull-ups if the sensor output requires them. To check encoder B, change both `phaseA` and `phaseB` before uploading.
-
-## Measure counts per wheel revolution
-
-1. Upload the sketch and open Serial Monitor at **115200 baud**. Each row gives `ticks,invalid_transitions` every 250 ms.
-2. Mark the wheel and record the initial row at rest.
-3. Rotate slowly through exactly ten turns in one direction. Stop at the mark and record the final row.
-4. Calculate `abs(final ticks - initial ticks) / 10`. Reverse ten turns and check that the count returns close to its starting value.
-
-Swapping the channel order reverses the sign. If the invalid count increases, inspect the channel wiring and repeat more slowly. A zero error count alone cannot rule out missed edges.
-
-## Earlier bench observations
-
-One forward sequence rose from 17,696 to 21,320. The number of wheel revolutions was not recorded, so those readings cannot establish counts per revolution. This later sketch has been checked with simulated transitions only.
+Every 500 ms the sketch prints signed Count, cumulative A and B edges and Errors. Errors increases when both bits appear to change at once. Check wiring and repeat slowly if this rises. The earlier reading of 21,320 was cumulative and does not establish counts per revolution.
