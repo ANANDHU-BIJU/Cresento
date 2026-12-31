@@ -1,36 +1,15 @@
-# NoIR camera stream test
+# NoIR V2 live stream
 
-[Open stream.sh](stream.sh) · Raspberry Pi Camera Module 2 NoIR · H.264 over TCP
-
-Compare how quickly a live scene appears on the laptop at four requested capture settings.
-
-## Requirements
-
-- Raspberry Pi with the IMX219 camera connected and detected by `rpicam-hello --list-cameras`
-- Bash and `rpicam-apps` on the Pi, including `rpicam-vid`
-- VLC on a laptop connected to the same trusted local network
-
-The original laptop interface used Python, Tkinter and python-vlc. This standalone check uses desktop VLC directly. The TCP listener has no authentication.
+[camera_test.sh](camera_test.sh) wraps the earlier Pi command. The wrapper still needs hardware verification.
 
 ## Run
 
-Stop any other camera stream. From the repository root on the Pi, run one mode at a time.
+From the repository root use `bash Testing/Camera/camera_test.sh`. From the extracted Cresento directory use `bash Pi/camera_test.sh`.
 
-```bash
-bash Testing/Camera/stream.sh 480p60
-```
+## Setup and checks
 
-In VLC, open a network stream using `tcp/h264://<PI_IP>:8888`, replacing `<PI_IP>` with the Pi address. Press Ctrl+C on the Pi to stop. The script uses 1.5 Mbit/s H.264 with inline headers and an intra interval of 30. To use NoIR tuning, set `TUNING_FILE` to the installed `imx219_noir.json` path before starting.
+Requires Bash, rpicam-apps and a Raspberry Pi with the IMX219 detected by `rpicam-vid --list-cameras`. Check that `/usr/share/libcamera/ipa/rpi/vc4/imx219_noir.json` exists.
 
-## Compare modes
+Stop the combined launcher. Connect the laptop to Cresento-AP and open `tcp/h264://10.42.0.1:8888` in VLC after starting the script. Substitute the Pi address if different. Use a trusted network. Press Ctrl+C on the Pi to stop.
 
-Point the camera at a running stopwatch. Photograph the stopwatch and the laptop image together. Subtract the relayed reading from the live reading. Repeat with fixed VLC caching and record freezes separately.
-
-| Mode argument | Earlier stopwatch observation |
-| --- | --- |
-| `480p30` | About 306 ms |
-| `480p60` | About 222 ms, selected for driving trials |
-| `720p30` | About 347 ms |
-| `720p60` | Stale frame, no valid delay reading |
-
-These were individual observations from the original setup. Delivered frame rate and typical latency remain unmeasured. The new script's command arguments have been checked with a mock executable. Hardware validation is pending.
+The script requests **854 × 480 at 60 fps** over TCP with 1.5 Mbit/s H.264. The earlier 480p60 stopwatch snapshot showed about 222 ms delay. Delivered frame rate and typical delay still need measurement.
