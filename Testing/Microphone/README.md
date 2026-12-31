@@ -1,35 +1,15 @@
-# INMP441 microphone test
+# INMP441 recording test
 
-[Open capture.py](capture.py) · Raspberry Pi · I²S input
-
-Compare the left and right input levels over five seconds. This local test helps identify which I²S slot carries the microphone signal before introducing Wi-Fi or video.
-
-## Requirements
-
-- Raspberry Pi with the INMP441 connected and an ALSA capture device configured. The earlier setup used the Google Voice HAT overlay.
-- Python 3.8+ with the built-in `math`, `struct`, `subprocess` and `sys` modules
-- `arecord` from `alsa-utils`. No pip packages are needed.
+[mic_test.sh](mic_test.sh) wraps the earlier Pi command. The wrapper still needs hardware verification.
 
 ## Run
 
-Stop the audio server to release the device. From the repository root on the Pi, list the capture devices.
+From the repository root use `bash Testing/Microphone/mic_test.sh`. From the extracted Cresento directory use `bash Pi/mic_test.sh`.
 
-```bash
-arecord -l
-```
+## Setup and checks
 
-Replace `1,0` below with the card and device numbers for the microphone. Run once in a quiet room and again while speaking at a fixed distance.
+Requires Bash and ALSA `arecord` from `alsa-utils`. Stop the combined launcher and check `arecord -l` for `sndrpigooglevoi`, device 0. The earlier I²S setup used `dtoverlay=googlevoicehat-soundcard` and `dtparam=i2s=on`.
 
-```bash
-python3 Testing/Microphone/capture.py hw:1,0
-```
+Move any existing `~/test.wav` first. The script refuses to overwrite it. Speak for **15 seconds** and watch the stereo meters. One active channel is expected with one microphone. The earlier launcher selected the right channel. Verify the slot against the wiring.
 
-The script requests stereo S32_LE samples at 48 kHz. It prints each channel's RMS level in dBFS or `silent` for all-zero samples. It saves no recording.
-
-## Interpret the result
-
-Look for a repeatable increase when speaking. A reading closer to 0 dBFS indicates a stronger signal. If neither slot responds, check the device selection, supported capture format and I²S wiring. Confirm the channel-select pin before choosing a slot.
-
-## Earlier bench observations
-
-Speech reached the laptop, but volume was a concern and audio lagged with video active. The launcher selected the right channel while the standalone server defaulted to the left. The original Windows client used Python, Tkinter and sounddevice. This later local check has been exercised with synthetic samples only. It cannot measure transport delay.
+The file contains stereo 48 kHz S32_LE PCM. Keep recordings private. This local check does not measure the audio lag previously observed with video.
