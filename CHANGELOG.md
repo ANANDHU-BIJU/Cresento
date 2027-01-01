@@ -1,5 +1,10 @@
 # Changelog
 
+## 2027-01-01
+
+- Chose the DRV5032 Hall sensor provisionally for the D500 lift. The design uses one sensor at each end of travel and a single magnet on the carriage.
+- The proposed timing belt and upper pulley did not fit the available space in CAD. The drive mechanism remains open, and the sensor positions still need a physical check.
+
 ## 2026-12-31
 
 - Added [D500 LiDAR tests on a Windows laptop](Testing/LiDAR/Windows/README.md) with PowerShell instructions, live USB scanning, stationary change detection and offline mapping. The scan matching test uses simulated movement.

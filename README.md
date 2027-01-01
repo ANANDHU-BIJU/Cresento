@@ -62,4 +62,6 @@ The Pi scripts wrap commands recovered from the December tests. Stop the combine
 
 ## In development
 
+**D500 LiDAR lift** — We plan to use two fixed Hall sensors and a magnet on the moving carriage to detect when the LiDAR is fully raised or lowered. We still need to choose a drive mechanism that fits inside the shell and test both stopping positions.
+
 The three board designs are available now. We’ll add the [mechanical files](Mechanical/), [ESP32 firmware](Firmware/), [Pi and laptop software](Software/), [additional test results](Testing/) and [design notes](Documentation/) as the prototype progresses.
